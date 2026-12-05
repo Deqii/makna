@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Bacaan } from '../../types/content';
 import { bacaanSchema, validateBacaanCollection } from '../schema';
-import { getAdjacentBacaan, getBacaanBySlug, getBacaanByUrutan } from '../index';
+import {
+  ALL_BACAAN,
+  getAdjacentBacaan,
+  getBacaanBySlug,
+  getBacaanByUrutan,
+} from '../index';
 
 const makeBagian = (overrides: Partial<Bacaan['varian'][number]['bagian'][number]> = {}) => ({
   arab: 'بِسْمِ اللَّهِ',
@@ -157,5 +162,63 @@ describe('loader helpers', () => {
 
     expect(prev?.slug).toBe('iftitah');
     expect(next?.slug).toBe('ruku');
+  });
+});
+
+describe('ALL_BACAAN', () => {
+  const expectedSlugs = [
+    'iftitah',
+    'al-fatihah',
+    'surat-pendek',
+    'ruku',
+    'itidal',
+    'sujud',
+    'duduk-antara-dua-sujud',
+    'tasyahud',
+    'sholawat',
+    'doa-sebelum-salam',
+    'salam',
+  ];
+
+  it('berisi 11 bacaan', () => {
+    expect(ALL_BACAAN).toHaveLength(11);
+  });
+
+  it('memiliki slug sesuai urutan PRD Bagian 6', () => {
+    expect(ALL_BACAAN.map((bacaan) => bacaan.slug)).toEqual(expectedSlugs);
+  });
+
+  it('memiliki urutan 1..11 tanpa celah', () => {
+    expect(ALL_BACAAN.map((bacaan) => bacaan.urutan)).toEqual(
+      Array.from({ length: 11 }, (_, index) => index + 1),
+    );
+  });
+
+  it('lolos validateBacaanCollection', () => {
+    expect(() => validateBacaanCollection([...ALL_BACAAN])).not.toThrow();
+  });
+
+  it('setiap bacaan lolos bacaanSchema', () => {
+    for (const bacaan of ALL_BACAAN) {
+      const result = bacaanSchema.safeParse(bacaan);
+      expect(result.success, `${bacaan.slug}: ${JSON.stringify(result.error?.issues)}`).toBe(true);
+    }
+  });
+
+  it('Al-Fatihah memuat 7 ayat dengan teks Arab identik app.js', () => {
+    const fatihah = getBacaanBySlug('al-fatihah', ALL_BACAAN);
+    expect(fatihah).toBeDefined();
+
+    const ayat = fatihah!.varian[0]!.bagian;
+    expect(ayat).toHaveLength(7);
+    expect(ayat.map((bagian) => bagian.arab)).toEqual([
+      'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+      'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+      'الرَّحْمَٰنِ الرَّحِيمِ',
+      'مَالِكِ يَوْمِ الدِّينِ',
+      'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+      'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
+      'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+    ]);
   });
 });
