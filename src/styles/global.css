@@ -558,6 +558,11 @@ svg.oct {
   margin: -8px -8px 0 0;
 }
 
+.ctop > div {
+  display: flex;
+  gap: 4px;
+}
+
 .ctop .icon {
   background: none;
   color: var(--mut);
@@ -603,6 +608,21 @@ svg.oct {
   opacity: 0.6;
   cursor: pointer;
   user-select: none;
+}
+
+.reveal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -6px 0 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pri);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .makna h2 {
@@ -683,6 +703,16 @@ svg.oct {
   font-size: 14px;
   line-height: 1.65;
   color: var(--mut);
+}
+
+.notes p + p {
+  margin-top: 8px;
+}
+
+.notes a {
+  color: var(--pri);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .sw {
