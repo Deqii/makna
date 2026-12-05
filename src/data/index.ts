@@ -1,6 +1,29 @@
 import type { Bacaan } from '../types/content';
+import { iftitah } from './bacaan/01-iftitah';
+import { alFatihah } from './bacaan/02-al-fatihah';
+import { suratPendek } from './bacaan/03-surat-pendek';
+import { ruku } from './bacaan/04-ruku';
+import { itidal } from './bacaan/05-itidal';
+import { sujud } from './bacaan/06-sujud';
+import { dudukAntaraDuaSujud } from './bacaan/07-duduk-antara-dua-sujud';
+import { tasyahud } from './bacaan/08-tasyahud';
+import { sholawat } from './bacaan/09-sholawat';
+import { doaSebelumSalam } from './bacaan/10-doa-sebelum-salam';
+import { salam } from './bacaan/11-salam';
 
-export const ALL_BACAAN: readonly Bacaan[] = [];
+export const ALL_BACAAN: readonly Bacaan[] = [
+  iftitah,
+  alFatihah,
+  suratPendek,
+  ruku,
+  itidal,
+  sujud,
+  dudukAntaraDuaSujud,
+  tasyahud,
+  sholawat,
+  doaSebelumSalam,
+  salam,
+].sort((a, b) => a.urutan - b.urutan);
 
 function sortByUrutan(items: readonly Bacaan[]): Bacaan[] {
   return [...items].sort((a, b) => a.urutan - b.urutan);
