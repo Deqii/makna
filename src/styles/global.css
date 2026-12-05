@@ -526,6 +526,31 @@ svg.oct {
   border-color: transparent;
 }
 
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.variant {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--t2);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.variant[aria-pressed='true'] {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: var(--onp);
+}
+
 .ctop {
   display: flex;
   align-items: center;
