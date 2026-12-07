@@ -5,6 +5,7 @@ import { getBacaanByUrutan } from './data';
 import { BacaanPage } from './pages/BacaanPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { TentangPage } from './pages/TentangPage';
 
 function BacaanIndexRedirect() {
   const [searchParams] = useSearchParams();
@@ -30,6 +31,14 @@ export default function App() {
           />
           <Route path="/bacaan" element={<BacaanIndexRedirect />} />
           <Route path="/bacaan/:slug" element={<BacaanPage />} />
+          <Route
+            path="/tentang"
+            element={
+              <Layout>
+                <TentangPage />
+              </Layout>
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PrefsProvider>
