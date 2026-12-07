@@ -205,12 +205,14 @@ describe('ALL_BACAAN', () => {
     }
   });
 
-  it('Al-Fatihah memuat 7 ayat dengan teks Arab identik app.js', () => {
+  it('Al-Fatihah memuat 7 ayat dengan teks Arab identik app.js dan bagian Aamiin', () => {
     const fatihah = getBacaanBySlug('al-fatihah', ALL_BACAAN);
     expect(fatihah).toBeDefined();
 
-    const ayat = fatihah!.varian[0]!.bagian;
+    const bagian = fatihah!.varian[0]!.bagian;
+    const ayat = bagian.filter((item) => typeof item.nomor === 'number');
     expect(ayat).toHaveLength(7);
+    expect(bagian.some((item) => item.label === 'Aamiin')).toBe(true);
     expect(ayat.map((bagian) => bagian.arab)).toEqual([
       'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
       'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',

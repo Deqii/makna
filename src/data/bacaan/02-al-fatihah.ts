@@ -87,9 +87,24 @@ export const alFatihah: Bacaan = {
             'Ayat ini menjelaskan seperti apa jalan yang lurus itu, lalu memohon dijauhkan dari dua penyimpangan: ilmu tanpa amal dan amal tanpa ilmu.',
           rujukan: [{ jenis: 'quran', teks: 'QS. Al-Fatihah: 7' }],
         },
+        {
+          label: 'Aamiin',
+          arab: 'آمِين',
+          latin: 'Āmīn.',
+          arti: 'Ya Allah, kabulkanlah.',
+          makna:
+            'Aamiin diucapkan setelah selesai membaca Al-Fatihah sebagai permohonan agar doa yang baru dipanjatkan dikabulkan. Dianjurkan mengucapkannya dengan suara lembut, baik saat sholat sendiri maupun berjamaah.',
+          catatanFikih:
+            'Aamiin bukan bagian dari ayat Al-Fatihah, melainkan doa penutup bacaan surah ini. Mazhab Syafi’i menghitung basmalah sebagai ayat pertama, sehingga jumlah ayat Al-Fatihah menjadi tujuh.',
+          rujukan: [
+            { jenis: 'hadits', teks: 'HR. Bukhari no. 780' },
+            { jenis: 'hadits', teks: 'HR. Muslim no. 409' },
+          ],
+        },
       ],
     },
   ],
-  status: 'diverifikasi',
-  diperbarui: '2026-12-05',
+  status: 'terbit',
+  direviewOleh: 'Menunggu review guru/ustadz',
+  diperbarui: '2026-12-08',
 };
