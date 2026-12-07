@@ -1,14 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function NotFoundPage() {
-  useDocumentMeta({
-    title: 'Halaman tidak ditemukan — Makna Sholat',
-    description:
-      'Halaman yang kamu cari tidak tersedia. Kembali ke beranda atau mulai membaca dari Iftitah.',
-  });
-
   return (
     <Layout>
       <div className="ahero">

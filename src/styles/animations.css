@@ -18,6 +18,25 @@ html.tt::view-transition-new(root) {
   z-index: 2;
 }
 
+.route-fade {
+  animation: route-fade 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@keyframes route-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-fade {
+    animation: none;
+  }
+}
+
 .chips {
   position: relative;
 }
