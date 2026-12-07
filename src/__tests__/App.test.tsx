@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import App from '../App';
 
@@ -44,11 +44,26 @@ describe('App routing', () => {
     expect(screen.getByRole('heading', { name: 'Salam' })).toBeInTheDocument();
   });
 
-  it('merender NotFoundPage untuk rute yang tidak dikenal', () => {
+  it('merender TentangPage pada rute /tentang', () => {
+    goTo('/tentang');
+
+    expect(
+      screen.getByRole('heading', { name: 'Tentang Makna Sholat' }),
+    ).toBeInTheDocument();
+  });
+
+  it('merender NotFoundPage dengan tautan kembali untuk rute yang tidak dikenal', () => {
     goTo('/tidak-ada');
 
     expect(
       screen.getByRole('heading', { name: 'Halaman tidak ditemukan' }),
     ).toBeInTheDocument();
+
+    const main = within(screen.getByRole('main'));
+    expect(main.getByRole('link', { name: 'Kembali ke beranda' })).toHaveAttribute('href', '/');
+    expect(main.getByRole('link', { name: 'Mulai membaca' })).toHaveAttribute(
+      'href',
+      '/bacaan/iftitah',
+    );
   });
 });
