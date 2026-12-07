@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import type { Bagian } from '../types/content';
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 type AyatChipsProps = {
   bagian: readonly Bagian[];
   activeIndex: number;
@@ -24,7 +26,7 @@ export function AyatChips({ bagian, activeIndex, onChange }: AyatChipsProps) {
     pill.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
   }, [activeIndex]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     movePill();
   }, [movePill, bagian.length]);
 

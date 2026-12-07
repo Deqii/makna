@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Icon, type IconName } from '../components/Icon';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 const SECTIONS = [
@@ -30,11 +29,6 @@ const SYMBOLS = [
 const CORRECTION_URL = 'https://github.com/Deqii/makna/issues';
 
 export function TentangPage() {
-  useDocumentMeta({
-    title: 'Tentang Makna Sholat',
-    description: 'Tujuan, sumber, cara membaca latin, dan cara melaporkan koreksi.',
-  });
-
   const [activeId, setActiveId] = useState<string>(SECTIONS[0].id);
   const pipeRef = useRevealOnScroll<HTMLDivElement>();
   const symsRef = useRevealOnScroll<HTMLDivElement>();

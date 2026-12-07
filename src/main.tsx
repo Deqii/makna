@@ -9,7 +9,7 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './styles/animations.css';
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 
 const rootElement = document.getElementById('root');
@@ -18,8 +18,17 @@ if (!rootElement) {
   throw new Error('Root element #root not found');
 }
 
-createRoot(rootElement).render(
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+const existingHtml = rootElement.innerHTML.trim();
+const isPlaceholder = existingHtml === '' || existingHtml === '<!--app-html-->';
+
+if (isPlaceholder) {
+  createRoot(rootElement).render(app);
+} else {
+  hydrateRoot(rootElement, app);
+}
