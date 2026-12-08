@@ -57,6 +57,10 @@ export function AyatChips({ bagian, activeIndex, onChange }: AyatChipsProps) {
       <i className="pill" aria-hidden="true" ref={pillRef} />
       {bagian.map((item, index) => {
         const nomor = item.nomor ?? index + 1;
+        const label = item.label ?? `Ayat ${nomor}`;
+        const accessibleLabel = label.includes(String(nomor))
+          ? label
+          : `${nomor} — ${label}`;
 
         return (
           <button
@@ -66,7 +70,7 @@ export function AyatChips({ bagian, activeIndex, onChange }: AyatChipsProps) {
               buttonsRef.current[index] = node;
             }}
             aria-pressed={index === activeIndex}
-            aria-label={item.label ?? `Ayat ${nomor}`}
+            aria-label={accessibleLabel}
             onClick={() => onChange(index)}
           >
             {nomor}
