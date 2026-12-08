@@ -32,3 +32,11 @@ if (isPlaceholder) {
 } else {
   hydrateRoot(rootElement, app);
 }
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Offline support is best-effort; ignore registration failures.
+    });
+  });
+}
