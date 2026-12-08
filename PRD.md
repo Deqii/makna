@@ -12,7 +12,9 @@
 
 Makna Sholat adalah situs statis berbahasa Indonesia yang menjelaskan makna bacaan dalam sholat, dari doa iftitah sampai salam. Setiap bacaan disajikan dengan teks Arab, transliterasi latin, arti, dan penjelasan singkat, dalam tampilan yang tenang dan nyaman dibaca di ponsel maupun desktop.
 
-Situs dibangun dengan SvelteKit, tanpa akun, tanpa iklan, dan tanpa pelacakan pribadi. Konten awal berasal dari serangkaian penjelasan bacaan sholat yang disusun dengan pola tetap: Arab, latin, arti, lalu penjelasan. Pola itu menjadi format baku situs ini.
+Situs dibangun dengan SvelteKit, tanpa akun, tanpa iklan, dan tanpa pelacakan pribadi.
+
+> Catatan implementasi (v1.0.0): stack final yang diimplementasikan memakai React 18 + TypeScript + Vite (bukan SvelteKit), dengan prerender statis, Vitest, Playwright, dan Workbox untuk dukungan offline/PWA. Konten awal berasal dari serangkaian penjelasan bacaan sholat yang disusun dengan pola tetap: Arab, latin, arti, lalu penjelasan. Pola itu menjadi format baku situs ini.
 
 Desain visualnya sudah dibuat dan disetujui lewat mockup mobile dan desktop (tema terang dan gelap), mockup HTML interaktif, dan demo animasi. Versi 0.2 dokumen ini menyelaraskan kebutuhan dengan hasil tersebut (lihat bagian 5 dan 15).
 
