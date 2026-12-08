@@ -1,0 +1,26 @@
+{
+  "name": "Makna Sholat",
+  "short_name": "Makna Sholat",
+  "description": "Arab, latin, arti, dan penjelasan singkat untuk setiap bacaan sholat, dari iftitah sampai salam.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF7EF",
+  "theme_color": "#1B5E4B",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
